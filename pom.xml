@@ -37,21 +37,21 @@
 		<timestamp>${maven.build.timestamp}</timestamp>
 
 		<!-- JaCoCo Configuration -->
-		<jacoco.version>0.8.13</jacoco.version>
+		<jacoco.version>0.8.16</jacoco.version>
 
 		<!-- Versions owned by this project (not managed by izgw-bom). Kept as properties so the
 		     Security Updates workflow (versions:update-properties) can update them. Which updates
 		     are allowed (patch and minor, never major) comes from the versions-maven-plugin
 		     configuration inherited from izgw-bom. maven-surefire-plugin stays a literal version:
 		     izgw-bom manages it, and this pin overrides the BOM. -->
-		<archunit.version>1.3.0</archunit.version>
-		<dependency-check-maven.version>12.1.1</dependency-check-maven.version>
-		<maven-site-plugin.version>3.21.0</maven-site-plugin.version>
-		<sonar-maven-plugin.version>4.0.0.4121</sonar-maven-plugin.version>
-		<maven-javadoc-plugin.version>3.7.0</maven-javadoc-plugin.version>
-		<maven-project-info-reports-plugin.version>3.6.1</maven-project-info-reports-plugin.version>
+		<archunit.version>1.5.1</archunit.version>
+		<dependency-check-maven.version>12.2.2</dependency-check-maven.version>
+		<maven-site-plugin.version>3.22.0</maven-site-plugin.version>
+		<sonar-maven-plugin.version>4.0.1.6619</sonar-maven-plugin.version>
+		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+		<maven-project-info-reports-plugin.version>3.9.0</maven-project-info-reports-plugin.version>
 		<maven-jxr-plugin.version>3.6.0</maven-jxr-plugin.version>
-		<maven-surefire-report-plugin.version>3.5.3</maven-surefire-report-plugin.version>
+		<maven-surefire-report-plugin.version>3.6.1</maven-surefire-report-plugin.version>
 		<jacoco.jar>${user.home}/.m2/repository/org/jacoco/org.jacoco.agent/${jacoco.version}/org.jacoco.agent-${jacoco.version}.jar</jacoco.jar>
 		<surefire.argLine>
 		  -Xmx2048m 
