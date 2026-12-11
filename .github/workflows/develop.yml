@@ -138,20 +138,25 @@ jobs:
         echo IMAGE_BRANCH_TAG: $IMAGE_BRANCH_TAG 
         cd ~/.m2
 
+    # Dependabot pull requests (IGDD-2320): a run started by Dependabot gets Dependabot
+    # secrets instead of Actions secrets, and a read-only GITHUB_TOKEN, so it cannot publish
+    # the SNAPSHOT. It runs "install" instead of "deploy"; the tests, site and Dependency
+    # Check are the same. It also skips Publish Site and the auto-merge job.
     - name: Maven Install
       env:
         COMMON_PASS: ${{ secrets.COMMON_PASS }}
         ELASTIC_API_KEY: ${{ secrets.ELASTIC_API_KEY }}
+        MAVEN_GOAL: ${{ github.actor == 'dependabot[bot]' && 'install' || 'deploy' }}
 
       run: |
-        env && mvn -B -U clean deploy -Dbuildno=${{github.run_number}} \
+        env && mvn -B -U clean $MAVEN_GOAL -Dbuildno=${{github.run_number}} \
             -DdoRevisionCheck=${{env.DO_REVISION_CHECK}} \
             -DskipDependencyCheck=true \
             -Dimage.tag=$IMAGE_BRANCH_TAG
         # Two things avoid "[WARNING] Overwriting artifact's file ... to target/classes" (IGDD-2974):
-        # 1. The command above lists only "deploy". "deploy" already runs test, package and
-        #    install. When several of these phases are listed, Maven runs the build lifecycle
-        #    more than once.
+        # 1. The command above lists only one phase ($MAVEN_GOAL: "deploy", or "install" for
+        #    Dependabot). "deploy" already runs test, package and install. When several of
+        #    these phases are listed, Maven runs the build lifecycle more than once.
         # 2. The site is built in a separate Maven run on purpose. When tests and "site" run in
         #    the same Maven run, "site" forks the build lifecycle and Maven prints the warning.
         # Do not use "clean" here. The site reads the test results and the JaCoCo coverage that
@@ -185,6 +190,8 @@ jobs:
           --disableAssembly            
           --disableOssIndex
     - name: Publish Site
+      # Not for Dependabot runs: their read-only token cannot push to gh-pages (IGDD-2320).
+      if: github.actor != 'dependabot[bot]'
       uses: peaceiris/actions-gh-pages@v4.1.0
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -216,9 +223,11 @@ jobs:
   # workflow skips every other PR, and refuses unless only izg-dependency-bot wrote to the
   # branch and the PR only changes pom.xml with the bot's signed commit. See the README
   # section "auto-merge-security-update" in IZGateway/izg-dependency-scripts.
+  # Dependabot PRs are never the bot's PRs, and their runs get no App secrets, so this job is
+  # skipped for them instead of calling the shared workflow with empty required secrets.
   auto-merge-security-update:
     needs: build
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
     permissions:
       contents: read
       pull-requests: write
