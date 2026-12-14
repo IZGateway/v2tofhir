@@ -51,7 +51,7 @@
 		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
 		<maven-project-info-reports-plugin.version>3.9.0</maven-project-info-reports-plugin.version>
 		<maven-jxr-plugin.version>3.6.0</maven-jxr-plugin.version>
-		<maven-surefire-report-plugin.version>3.6.1</maven-surefire-report-plugin.version>
+		<maven-surefire-report-plugin.version>3.7.0</maven-surefire-report-plugin.version>
 		<jacoco.jar>${user.home}/.m2/repository/org/jacoco/org.jacoco.agent/${jacoco.version}/org.jacoco.agent-${jacoco.version}.jar</jacoco.jar>
 		<surefire.argLine>
 		  -Xmx2048m 
