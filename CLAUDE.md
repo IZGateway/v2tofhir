@@ -9,7 +9,7 @@
 - **`dependency-suppression.xml`:** don't add an entry without a stated justification (CVE, why it doesn't apply, ticket).
 - **Test data must be synthetic.** Never put real PHI in `messages.txt`, `segments.txt`, or any other committed file.
 - **Git:** work on a feature branch off `develop`, named after the Jira ticket (e.g. `IGDD-2974`). Commit only when asked, with messages like `IGDD-2974: Fix build warnings in v2tofhir`. Never push to `develop`. Never push, tag, or start a release; the user pushes and opens PRs. Releases run only through the **Release - Standard** / **Release - Hotfix** GitHub Actions (see `RELEASING.md`).
-- **OpenSpec:** use the `/opsx:*` skills only when asked. Before changing behavior that a capability spec in `openspec/specs/` covers, read that spec and keep the code consistent with it.
+- **OpenSpec:** This repo requires the OpenSpec CLI **2.0.0 or later**. The `openspec-*` skills drive the workflow. OpenSpec installs them globally on each machine (for Claude Code, in `~/.claude/skills/`), and this repo does not contain them. Use them only when asked. Before any OpenSpec work, run `openspec --version`. If the command is missing, the version is below 2.0.0, or the `openspec-*` skills are not available, stop and tell the user to upgrade (`npm install -g @fission-ai/openspec@latest`, then `openspec update` in this repo). Before changing behavior that a capability spec in `openspec/specs/` covers, read that spec and keep the code consistent with it.
 - **New classes** get an `@author Audacious Inquiry` javadoc tag.
 - **Logging:** use `@Slf4j`, never `System.out`. Never log raw PHI.
 
